@@ -1500,9 +1500,16 @@ public class BotCombat {
             return;
         }
         
+        recordMaceSmash(bot);
         bot.attack(target);
         bot.swingHand(Hand.MAIN_HAND);
         BotNavigation.startWtap(bot.getName().getString());
+    }
+
+    private static void recordMaceSmash(ServerPlayerEntity bot) {
+        if (bot.getMainHandStack().getItem() == Items.MACE && bot.fallDistance > 1.5f) {
+            org.stepan1411.pvp_bot.stats.Stats.recordSmash();
+        }
     }
     
     
@@ -1553,6 +1560,7 @@ public class BotCombat {
                 "player " + bot.getName().getString() + " attack once", 
                 server.getCommandSource()
             );
+            recordMaceSmash(bot);
             BotNavigation.startWtap(bot.getName().getString());
             return true;
         } catch (Exception e) {
@@ -1920,6 +1928,7 @@ public class BotCombat {
 
         state.isPlacingCobweb = true;
         state.cobwebPlaceTicks = 0;
+        org.stepan1411.pvp_bot.stats.Stats.recordCobweb();
         
         return true;
     }

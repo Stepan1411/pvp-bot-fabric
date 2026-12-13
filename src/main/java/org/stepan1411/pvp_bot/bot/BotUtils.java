@@ -283,6 +283,7 @@ public class BotUtils {
         
 
         if (!potionsToUse.isEmpty()) {
+            org.stepan1411.pvp_bot.stats.Stats.recordPotions(potionsToUse.size());
 
             int firstSlot = potionsToUse.remove(0);
             
@@ -390,6 +391,7 @@ public class BotUtils {
             state.isThrowingPotion = true;
             state.throwingPotionTicks = 0;
             state.buffPotionCooldown = 15;
+            org.stepan1411.pvp_bot.stats.Stats.recordPotion();
             return true;
         } else if (potionItem instanceof PotionItem) {
 
@@ -398,6 +400,7 @@ public class BotUtils {
             state.eatingSlot = slot;
             state.buffPotionCooldown = 10;
             bot.setCurrentHand(Hand.MAIN_HAND);
+            org.stepan1411.pvp_bot.stats.Stats.recordPotion();
             return true;
         }
         
@@ -476,7 +479,8 @@ public class BotUtils {
 
         boolean shouldEatGoldenApple = needHealth && hasGoldenApple(bot.getInventory());
         
-        boolean wantToEat = (shouldEat || shouldEatGoldenApple) && !hungerFull && state.eatCooldown <= 0 && !state.isBlocking && !state.isEating &&
+        // Golden apples heal/absorb even at full hunger, so they are exempt from the hunger gate.
+        boolean wantToEat = (shouldEat || shouldEatGoldenApple) && (!hungerFull || shouldEatGoldenApple) && state.eatCooldown <= 0 && !state.isBlocking && !state.isEating &&
                             findBestFood(bot.getInventory(), needHealth || criticalHealth) >= 0;
         
         if (state.healRetreatTicks > 0) {
@@ -525,6 +529,11 @@ public class BotUtils {
  
                 ItemStack foodStack = inventory.getStack(foodSlot);
                 if (!foodStack.isEmpty() && foodStack.getItem().getComponents().get(DataComponentTypes.FOOD) != null) {
+                    if (foodStack.getItem() == Items.GOLDEN_APPLE) {
+                        org.stepan1411.pvp_bot.stats.Stats.recordGapple();
+                    } else if (foodStack.getItem() == Items.ENCHANTED_GOLDEN_APPLE) {
+                        org.stepan1411.pvp_bot.stats.Stats.recordEnchantedGapple();
+                    }
  
                     if (foodSlot >= 9) {
                         ItemStack food = inventory.getStack(foodSlot);
@@ -972,6 +981,7 @@ public class BotUtils {
             state.isThrowingPotion = true;
             state.throwingPotionTicks = 0;
             state.potionCooldown = 10;
+            org.stepan1411.pvp_bot.stats.Stats.recordPotion();
             return true;
         } else if (potionItem instanceof PotionItem) {
 
@@ -1001,6 +1011,7 @@ public class BotUtils {
             state.eatingSlot = potionSlot;
             state.potionCooldown = 5;
             bot.setCurrentHand(Hand.MAIN_HAND);
+            org.stepan1411.pvp_bot.stats.Stats.recordPotion();
             return true;
         }
         

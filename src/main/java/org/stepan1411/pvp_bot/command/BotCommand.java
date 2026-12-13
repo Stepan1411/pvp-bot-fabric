@@ -552,6 +552,7 @@ public class BotCommand {
             return 0;
         }
         if (BotManager.spawnBot(server, botName, source)) {
+            org.stepan1411.pvp_bot.stats.Stats.recordSpawn(botName);
             source.sendFeedback(() -> Text.literal("PvP Bot '" + botName + "' spawned!"), true);
             return 1;
         } else {
@@ -598,6 +599,7 @@ public class BotCommand {
         }
         if (BotManager.spawnBot(server, name, source, spawnPos)) {
             spawned[0]++;
+            org.stepan1411.pvp_bot.stats.Stats.recordSpawn(name);
         }
         current[0]++;
         server.execute(() -> {

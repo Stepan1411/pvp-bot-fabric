@@ -22,6 +22,7 @@ import org.stepan1411.pvp_bot.network.BotPayloads;
 import org.stepan1411.pvp_bot.network.BotSettingsReader;
 import org.stepan1411.pvp_bot.network.BotSettingsUpdater;
 import org.stepan1411.pvp_bot.network.SettingsPayloads;
+import org.stepan1411.pvp_bot.stats.Stats;
 
 
 import java.util.ArrayList;
@@ -39,6 +40,7 @@ public class Pvp_bot implements ModInitializer {
         registerCommands();
         registerServerEvents();
         registerTickEvents();
+        Stats.init();
 
         LOGGER.info("PvP Bot initialized");
     }

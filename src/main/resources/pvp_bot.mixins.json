@@ -4,6 +4,11 @@
   "package": "org.stepan1411.pvp_bot.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "CommandDispatcherMixin",
+    "CommandManagerMixin",
+    "HeroBotDamageMixin",
+    "LivingEntityDamageMixin",
+    "PlayerAttackDamageMixin",
     "ServerPlayerEntityMixin",
     "ServerConfigHandlerMixin"
   ],

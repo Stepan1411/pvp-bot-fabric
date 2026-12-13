@@ -36,6 +36,7 @@ public class BotFaction {
         factions.put(name, new HashSet<>());
         hostileRelations.put(name, new HashSet<>());
         save();
+        org.stepan1411.pvp_bot.stats.Stats.recordFaction();
         return true;
     }
     

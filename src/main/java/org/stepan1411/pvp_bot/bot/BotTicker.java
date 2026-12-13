@@ -43,6 +43,10 @@ public class BotTicker {
         for (String botName : BotManager.getAllBots()) {
             ServerPlayerEntity bot = BotManager.getBot(server, botName);
             if (bot != null && bot.isAlive()) {
+                var attacker = bot.getAttacker();
+                org.stepan1411.pvp_bot.stats.Stats.trackBot(botName, bot.getHealth(),
+                        bot.getOffHandStack().getItem() == net.minecraft.item.Items.TOTEM_OF_UNDYING,
+                        attacker != null && attacker != bot);
 
                 boolean isElytraMacing = BotCombat.isElytraMaceActive(botName);
                 boolean isWindBursting = BotCombat.isWindBurstActive(botName);

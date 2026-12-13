@@ -405,6 +405,7 @@ public class BotManager {
         BotCombat.removeState(name);
         BotUtils.removeState(name);
         BotNavigation.resetIdle(name);
+        org.stepan1411.pvp_bot.stats.Stats.forgetBot(name);
         
         var dispatcher = server.getCommandManager().getDispatcher();
         if (BotSettings.get().isClearOnRemove()) {
@@ -436,6 +437,7 @@ public class BotManager {
             BotCombat.removeState(name);
             BotUtils.removeState(name);
             BotNavigation.resetIdle(name);
+            org.stepan1411.pvp_bot.stats.Stats.forgetBot(name);
             
             if (clear) {
                 try {
@@ -459,6 +461,10 @@ public class BotManager {
 
     public static int getBotCount() {
         return bots.size();
+    }
+
+    public static boolean isBot(String name) {
+        return bots.contains(name);
     }
 
     public static Set<String> getAllBots() {
@@ -487,6 +493,7 @@ public class BotManager {
                     BotCombat.removeState(name);
                     BotUtils.removeState(name);
                     BotNavigation.resetIdle(name);
+                    org.stepan1411.pvp_bot.stats.Stats.forgetBot(name);
                     nullTickCount.remove(name);
                     changed = true;
                     System.out.println("[PVP_BOT] Removed dead bot (entity gone): " + name);
@@ -502,6 +509,7 @@ public class BotManager {
                 BotCombat.removeState(name);
                 BotUtils.removeState(name);
                 BotNavigation.resetIdle(name);
+                org.stepan1411.pvp_bot.stats.Stats.forgetBot(name);
 
 
                 try {
